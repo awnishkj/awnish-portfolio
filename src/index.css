@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: transparent;
+    color: #F5F5F7;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  @media (hover: none) {
+    body { cursor: auto; }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.3);
+    color: #F5F5F7;
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: #09090B; }
+  ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.5); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8B5CF6; }
+
+  :focus-visible {
+    outline: 2px solid rgba(139,92,246,0.7);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+}
+
+@layer components {
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.3em] uppercase text-accent-violet font-heading;
+  }
+
+  .section-heading {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight font-heading text-text-primary;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-violet via-accent-indigo to-accent-cyan bg-clip-text text-transparent;
+  }
+
+  .card-base {
+    background: #14141B;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm;
+    background: linear-gradient(135deg, #8B5CF6, #6366F1);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(139,92,246,0.25);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+    will-change: transform;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .btn-primary:hover::after { opacity: 1; }
+  .btn-primary:hover {
+    box-shadow: 0 0 36px rgba(139,92,246,0.5);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #F5F5F7;
+    background: transparent;
+    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    will-change: transform;
+  }
+  .btn-outline:hover {
+    border-color: rgba(139,92,246,0.5);
+    background: rgba(139,92,246,0.07);
+    color: #A78BFA;
+    transform: translateY(-1px);
+  }
+  .btn-outline:active { transform: translateY(0); }
+
+  .glow-violet { box-shadow: 0 0 40px rgba(139,92,246,0.18); }
+  .glow-cyan   { box-shadow: 0 0 40px rgba(34,211,238,0.18); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .will-change-transform { will-change: transform; }
+  .gpu { transform: translateZ(0); backface-visibility: hidden; }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* ── Grid pattern ── */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ── Noise texture overlay ── */
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+/* ── Ambient blobs ── */
+.ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── Code syntax ── */
+.code-keyword { color: #C084FC; }
+.code-string  { color: #86EFAC; }
+.code-prop    { color: #93C5FD; }
+.code-comment { color: #4B5563; font-style: italic; }
+.code-punct   { color: #94A3B8; }
+.code-value   { color: #FCD34D; }
+.code-fn      { color: #67E8F9; }
+
+/* ── Rotating badge ── */
+@keyframes rotateText {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.rotate-text { animation: rotateText 14s linear infinite; }
+
+/* ── Float card ── */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  40%       { transform: translateY(-14px) rotate(0.4deg); }
+  70%       { transform: translateY(-6px) rotate(-0.3deg); }
+}
+.float-card { animation: floatCard 7s ease-in-out infinite; }
+
+/* ── Orbital rings ── */
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes orbitSpinReverse {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+.orbit-spin         { animation: orbitSpin 18s linear infinite; }
+.orbit-spin-reverse { animation: orbitSpinReverse 24s linear infinite; }
+.orbit-spin-slow    { animation: orbitSpin 32s linear infinite; }
+
+/* ── Glow pulse ── */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%       { opacity: 0.65; transform: scale(1.06); }
+}
+.glow-pulse { animation: glowPulse 3.5s ease-in-out infinite; }
+
+/* ── Blink cursor ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink { animation: blink 0.9s step-end infinite; }
+
+/* ── Terminal scan line ── */
+@keyframes scanline {
+  0%   { top: 0; }
+  100% { top: 100%; }
+}
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.15), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Custom cursor ── */
+.custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  z-index: 9999;
+}
+
+/* ── Shimmer sweep ── */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(200%) skewX(-12deg); }
+}
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-effect::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  animation: shimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Perspective wrapper ── */
+.perspective-wrapper {
+  perspective: 900px;
+  perspective-origin: center center;
+}
+
+/* ── Timeline ── */
+.timeline-line {
+  background: linear-gradient(to bottom, #8B5CF6, #6366F1, transparent);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .float-card,
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .orbit-spin-slow,
+  .rotate-text,
+  .shimmer-effect::after,
+  .scanline { animation: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   P05 POLISH — Micro-interactions, hover states, focus rings
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Smooth link underline reveal ── */
+a.underline-hover {
+  position: relative;
+  text-decoration: none;
+}
+a.underline-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+a.underline-hover:hover::after { width: 100%; }
+
+/* ── Tag / chip hover ── */
+.tech-tag {
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.tech-tag:hover {
+  color: #A1A1AA !important;
+  border-color: rgba(255,255,255,0.14) !important;
+}
+
+/* ── Icon button hover ── */
+.icon-btn {
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.icon-btn:hover {
+  color: #8B5CF6 !important;
+  transform: translateY(-2px);
+}
+.icon-btn:active { transform: translateY(0); }
+
+/* ── Card lift ── */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+}
+
+/* ── Section anchor offset (navbar height compensation) ── */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ── Smooth image load ── */
+img {
+  transition: opacity 0.3s ease;
+}
+img[loading] { opacity: 0; }
+img.loaded   { opacity: 1; }
+
+/* ── Terminal scrollbar ── */
+.terminal-scroll::-webkit-scrollbar { width: 3px; }
+.terminal-scroll::-webkit-scrollbar-track { background: transparent; }
+.terminal-scroll::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 2px; }
+
+/* ── Keyboard focus ring on interactive cards ── */
+[data-focusable]:focus-visible {
+  outline: 2px solid rgba(139,92,246,0.7);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ── Scroll-to-top appears smoothly ── */
+.scroll-top-btn {
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.scroll-top-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ── GitHub card hover glow ── */
+.github-card {
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+.github-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.3);
+}

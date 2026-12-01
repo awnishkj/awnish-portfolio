@@ -1,0 +1,155 @@
+// ─────────────────────────────────────────────────────────────
+// SKILLS DATA — sourced directly from resume
+// Edit skill names and categories here; icons are resolved in Skills.jsx
+// ─────────────────────────────────────────────────────────────
+
+export const coreStack = [
+  { name: 'React',       icon: 'atom',      color: '#61DAFB' },
+  { name: 'JavaScript',  icon: 'zap',       color: '#F7DF1E' },
+  { name: 'TypeScript',  icon: 'type',      color: '#3178C6' },
+  { name: 'Node.js',     icon: 'server',    color: '#68A063' },
+  { name: 'Express',     icon: 'layers',    color: '#8B5CF6' },
+  { name: 'MongoDB',     icon: 'database',  color: '#47A248' },
+  { name: 'Python',      icon: 'terminal',  color: '#3776AB', note: 'Project-used' },
+];
+
+export const skillCategories = [
+  {
+    id: 'languages',
+    num: '01',
+    label: 'Languages',
+    desc: 'Core programming and markup languages.',
+    color: '#8B5CF6',
+    skills: [
+      { name: 'JavaScript (ES6+)', icon: 'zap'       },
+      { name: 'TypeScript',        icon: 'type'      },
+      { name: 'HTML5',             icon: 'code'      },
+      { name: 'CSS3',              icon: 'palette'   },
+    ],
+  },
+  {
+    id: 'frontend',
+    num: '02',
+    label: 'Frontend Development',
+    desc: 'UI libraries, frameworks, and build tooling.',
+    color: '#6366F1',
+    skills: [
+      { name: 'React.js',           icon: 'atom'       },
+      { name: 'Next.js',            icon: 'triangle'   },
+      { name: 'Redux',              icon: 'git-merge'  },
+      { name: 'Context API',        icon: 'share-2'    },
+      { name: 'Tailwind CSS',       icon: 'wind'       },
+      { name: 'Responsive Design',  icon: 'monitor'    },
+      { name: 'Webpack',            icon: 'package'    },
+      { name: 'Vite',               icon: 'zap'        },
+    ],
+  },
+  {
+    id: 'backend',
+    num: '03',
+    label: 'Backend Development',
+    desc: 'Server-side frameworks and architecture patterns.',
+    color: '#22D3EE',
+    skills: [
+      { name: 'Node.js',              icon: 'server'  },
+      { name: 'Express.js',           icon: 'layers'  },
+      { name: 'RESTful API Dev',      icon: 'globe'   },
+      { name: 'MVC Architecture',     icon: 'layout'  },
+    ],
+  },
+  {
+    id: 'database',
+    num: '04',
+    label: 'Database & Data',
+    desc: 'Relational and non-relational data management.',
+    color: '#10B981',
+    skills: [
+      { name: 'MongoDB',          icon: 'database'  },
+      { name: 'Mongoose ODM',     icon: 'link'      },
+      { name: 'SQL (Basics)',     icon: 'table-2'   },
+      { name: 'PostgreSQL (Basics)', icon: 'cylinder' },
+    ],
+  },
+  {
+    id: 'auth',
+    num: '05',
+    label: 'Authentication & Security',
+    desc: 'Secure identity, access control, and cryptography.',
+    color: '#F59E0B',
+    skills: [
+      { name: 'JWT Authentication',       icon: 'key'      },
+      { name: 'bcrypt Hashing',           icon: 'lock'     },
+      { name: 'TOTP-based MFA',           icon: 'shield'   },
+      { name: 'Role-Based Access Control', icon: 'users'   },
+    ],
+  },
+  {
+    id: 'tools',
+    num: '06',
+    label: 'Testing & Dev Tools',
+    desc: 'Testing frameworks and everyday development utilities.',
+    color: '#A78BFA',
+    skills: [
+      { name: 'Jest',      icon: 'check-circle' },
+      { name: 'Postman',   icon: 'send'         },
+      { name: 'Git',       icon: 'git-branch'   },
+      { name: 'GitHub',    icon: 'github'       },
+      { name: 'VS Code',   icon: 'code-2'       },
+      { name: 'Docker (Basics)', icon: 'box'    },
+    ],
+  },
+  {
+    id: 'devops',
+    num: '07',
+    label: 'DevOps & Cloud',
+    desc: 'Deployment pipelines and cloud platforms.',
+    color: '#6366F1',
+    skills: [
+      { name: 'CI/CD Pipelines', icon: 'git-pull-request' },
+      { name: 'Vercel',          icon: 'triangle'          },
+      { name: 'Render',          icon: 'cloud'             },
+      { name: 'AWS (Basics)',    icon: 'cloud-lightning'   },
+    ],
+  },
+  {
+    id: 'ai',
+    num: '08',
+    label: 'AI / Generative AI',
+    desc: 'Language models, NLP, and AI application development.',
+    color: '#22D3EE',
+    skills: [
+      { name: 'Prompt Engineering',   icon: 'message-square' },
+      { name: 'LLMs',                 icon: 'brain'          },
+      { name: 'NLP',                  icon: 'text'           },
+      { name: 'Conversational AI',    icon: 'bot'            },
+    ],
+  },
+  {
+    id: 'aitools',
+    num: '09',
+    label: 'AI Dev Tools',
+    desc: 'AI-powered development and productivity tools.',
+    color: '#8B5CF6',
+    skills: [
+      { name: 'Cursor.ai', icon: 'mouse-pointer-2' },
+      { name: 'Codium',    icon: 'sparkles'        },
+      { name: 'Lovable',   icon: 'heart'           },
+      { name: 'Bolt',      icon: 'zap'             },
+    ],
+  },
+  {
+    id: 'concepts',
+    num: '10',
+    label: 'Core Concepts',
+    desc: 'Foundational software engineering principles and practices.',
+    color: '#A78BFA',
+    skills: [
+      { name: 'Full Stack Development',  icon: 'layers'      },
+      { name: 'REST API',                icon: 'globe'       },
+      { name: 'Agile / Scrum',           icon: 'refresh-cw'  },
+      { name: 'State Management',        icon: 'git-merge'   },
+      { name: 'UI / UX',                 icon: 'layout'      },
+      { name: 'Performance Optimization',icon: 'gauge'       },
+    ],
+  },
+];
